@@ -1,106 +1,107 @@
-EXP-4  Risk Assesment
+EXPERIMENT 5: Auditing Cloud Activity Using AWS CloudTrail
+Objective
+To audit and monitor cloud activity in AWS using AWS CloudTrail by viewing and analyzing recorded AWS events and identifying important audit information such as user identity, event name, event time, AWS service, region, and operation status.
 
-
+Requirements
+AWS Account
+Web Browser
+Internet Connection
+Amazon S3 Access
+AWS CloudTrail
+PART A — ACCESS AWS CLOUDTRAIL
 Step 1: Login to AWS
-1.	Open the AWS Management Console. 
-2.	Sign in using your AWS account. 
-3.	Search for S3. 
-4.	Select Amazon S3. 
+Open the AWS Management Console.
+Sign in using your AWS account.
+In the AWS search bar, type CloudTrail.
+Select AWS CloudTrail.
+Screenshot 1: AWS CloudTrail Dashboard image
 
-Step 2: Select the S3 Bucket
-1.	Click Buckets. 
-2.	Select the S3 bucket created in the previous experiment. 
-3.	Record: 
-o	Bucket name 
-o	AWS Region 
-o	Number/type of objects 
-Screenshot: S3 bucket overview.
-
-<img width="1920" height="1200" alt="Screenshot (362)" src="https://github.com/user-attachments/assets/48d8aa69-57ab-4aaa-a90b-fc10ec01d772" />
-
-
-Step 3: Check Block Public Access
-1.	Open the S3 bucket. 
-2.	Select Permissions. 
-3.	Locate Block public access (bucket settings). 
-4.	Check Block all public access. 
-Record:
-•	ON → Secure configuration 
-•	OFF → Potential public-access risk 
-Screenshot: Block Public Access settings.
-
-<img width="1920" height="1200" alt="Screenshot (363)" src="https://github.com/user-attachments/assets/78491a2b-882c-42ce-b204-335a88cc6167" />
-
-
-Step 4: Check Bucket Versioning
-1.	Select the Properties tab. 
-2.	Locate Bucket Versioning. 
-3.	Record whether it is: 
-o	Enabled 
-o	Disabled 
-Security purpose
-Versioning helps recover previous versions of objects after accidental deletion or modification.
-Screenshot: Bucket Versioning.
-
-<img width="1920" height="1200" alt="Screenshot (364)" src="https://github.com/user-attachments/assets/eb111536-59ac-44b8-b2dc-c431d0fac83f" />
-
-
-Step 5: Check Default Encryption
-1.	Stay in the Properties tab. 
-2.	Locate Default encryption. 
-3.	Record the encryption type. 
-Possible configurations include:
-•	SSE-S3 
-•	SSE-KMS 
-•	DSSE-KMS 
-Security purpose
-Encryption protects stored data from unauthorized disclosure.
-Screenshot: Default Encryption.
-
-<img width="1920" height="1200" alt="Screenshot (365)" src="https://github.com/user-attachments/assets/3439fad2-85b7-4c4c-99e9-b4c95faae299" />
-
-
-Step 6: Check Bucket Policy
-1.	Select Permissions. 
-2.	Locate Bucket policy. 
-3.	Check whether a bucket policy exists. 
-Record:
-•	Policy exists 
-•	No policy 
-Note
-A missing bucket policy is not automatically a vulnerability. Access may be controlled through IAM and other AWS security mechanisms.
-Screenshot: Bucket Policy section.
-
-<img width="1920" height="1200" alt="Screenshot (365)" src="https://github.com/user-attachments/assets/4714c004-5970-4e83-807c-879fd4e6b57d" />
+<img width="932" height="499" alt="image" src="https://github.com/user-attachments/assets/15b76aeb-7bc2-4620-b2be-c454cdbea47d" />
 
 
 
-Step 7: Check Object Ownership and ACL
-1.	In Permissions, locate Object Ownership. 
-2.	Record the current configuration. 
-A common secure configuration is:
-Bucket owner enforced
-This means:
-•	ACLs are disabled. 
-•	Objects are owned by the bucket owner. 
-•	Access is controlled using policies. 
-Screenshot: Object Ownership.
+Step 2: Open Event History
+In the CloudTrail navigation menu, select Event history.
+CloudTrail displays recent AWS activity.
+Review the available events.
+The Event History page may display the following information:
 
-<img width="1920" height="1200" alt="Screenshot (366)" src="https://github.com/user-attachments/assets/8dd03a1f-b5c2-436f-b242-9836bf6e2b66" />
+Event Time
+Username
+Event Name
+Event Source
+Resource Type
+Resource Name
+Screenshot 2: CloudTrail Event History
+
+image
+PART B — ANALYZE A CLOUDTRAIL EVENT
 
 
-Step 8: Check Server Access Logging
-1.	Go to Properties. 
-2.	Locate Server access logging. 
-3.	Record whether it is: 
-o	Enabled 
-o	Disabled 
-Security purpose
-Logging helps investigate suspicious or unauthorized access to the bucket.
-Screenshot: Server Access Logging.
-<img width="1920" height="1200" alt="Screenshot (367)" src="https://github.com/user-attachments/assets/cc4e966b-2850-4f35-a8fd-791973dd10ba" />
+Step 3: Select an Event
+From the Event History list, select an S3-related event.
+Click the event to open its details.
+Examine the event information and event record (JSON).
+For this experiment, a CreateBucket event can be used.
 
-Result:
+Step 4: Analyze the CreateBucket Event
+The CreateBucket event indicates that an Amazon S3 bucket creation operation occurred.
+<img width="410" height="284" alt="image" src="https://github.com/user-attachments/assets/6b23f03f-be84-42bc-9752-fa080102dcd6" />
 
-Thus the image of the respective steps have taken .
 
+Observation Table 1: CreateBucket Event
+
+Parameter	Observation
+<img width="394" height="280" alt="image" src="https://github.com/user-attachments/assets/b998ebd2-7d3a-4cb6-b5c6-168460a7a46e" />
+
+Meaning of Important Fields
+<img width="599" height="248" alt="image" src="https://github.com/user-attachments/assets/e26b1c48-ade9-4646-8f91-ff58d8a3bef8" />
+
+
+image
+PART C — IDENTIFY ANOTHER CLOUDTRAIL EVENT
+Step 5: Select Another Event
+Return to CloudTrail → Event history.
+Select another event.
+Open its details.
+Record the important fields.
+For example, an event such as AuthorizeSecurityGroupIngress may be present.
+
+This event is associated with Amazon EC2.
+
+Step 6: Analyze the Second Event
+Observation Table 2: AuthorizeSecurityGroupIngress Event
+
+<img width="384" height="253" alt="image" src="https://github.com/user-attachments/assets/de1251e2-9a3c-4591-93b5-082a341f24a9" />
+
+PART D — COMPARE THE EVENTS
+Step 7: Prepare the Audit Comparison
+Compare the two CloudTrail events based on their audit information.
+<img width="629" height="281" alt="image" src="https://github.com/user-attachments/assets/8151ea24-dddd-49d0-ab60-8a1c5a2ed98a" />
+
+PART E — SECURITY AUDIT ANALYSIS
+Step 8: Identify Who, What, When and Where
+For each event, identify the following:
+
+WHO?
+
+Who or which identity performed or generated the activity?
+
+WHAT?
+
+What AWS operation was performed?
+
+WHEN?
+
+At what date and time did the activity occur?
+
+WHERE?
+
+In which AWS Region did the activity occur?
+
+RESULT?
+
+Was the operation successful or did it generate an error?
+
+Step 9: Prepare the Final Audit Table
+<img width="2414" height="412" alt="image" src="https://github.com/user-attachments/assets/436da4bd-8f35-43d6-8d13-9dc853b98f3f" />
