@@ -47,7 +47,8 @@ For this experiment, a CreateBucket event can be used.
 Step 4: Analyze the CreateBucket Event
 The CreateBucket event indicates that an Amazon S3 bucket creation operation occurred.
 
-<img width="410" height="284" alt="image" src="https://github.com/user-attachments/assets/6b23f03f-be84-42bc-9752-fa080102dcd6" />
+<img width="933" height="472" alt="Screenshot 2026-12-01 205907" src="https://github.com/user-attachments/assets/2157c3d0-bc7c-4519-8a59-bbf8826c0901" />
+
 
 
 Observation Table 1: CreateBucket Event
@@ -73,7 +74,8 @@ This event is associated with Amazon EC2.
 Step 6: Analyze the Second Event
 Observation Table 2: AuthorizeSecurityGroupIngress Event
 
-<img width="384" height="253" alt="image" src="https://github.com/user-attachments/assets/de1251e2-9a3c-4591-93b5-082a341f24a9" />
+<img width="935" height="473" alt="Screenshot 2026-12-01 210205" src="https://github.com/user-attachments/assets/ec7579b5-686d-4a86-a5e1-2f234d2266a8" />
+
 
 PART D — COMPARE THE EVENTS
 Step 7: Prepare the Audit Comparison
