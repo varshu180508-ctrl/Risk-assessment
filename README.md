@@ -46,6 +46,7 @@ For this experiment, a CreateBucket event can be used.
 
 Step 4: Analyze the CreateBucket Event
 The CreateBucket event indicates that an Amazon S3 bucket creation operation occurred.
+
 <img width="410" height="284" alt="image" src="https://github.com/user-attachments/assets/6b23f03f-be84-42bc-9752-fa080102dcd6" />
 
 
@@ -77,6 +78,7 @@ Observation Table 2: AuthorizeSecurityGroupIngress Event
 PART D — COMPARE THE EVENTS
 Step 7: Prepare the Audit Comparison
 Compare the two CloudTrail events based on their audit information.
+
 <img width="629" height="281" alt="image" src="https://github.com/user-attachments/assets/8151ea24-dddd-49d0-ab60-8a1c5a2ed98a" />
 
 PART E — SECURITY AUDIT ANALYSIS
