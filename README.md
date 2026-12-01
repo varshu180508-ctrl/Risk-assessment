@@ -1,4 +1,6 @@
-EXPERIMENT 5: Auditing Cloud Activity Using AWS CloudTrail
+EXPERIMENT 5:
+
+Auditing Cloud Activity Using AWS CloudTrail
 Objective
 To audit and monitor cloud activity in AWS using AWS CloudTrail by viewing and analyzing recorded AWS events and identifying important audit information such as user identity, event name, event time, AWS service, region, and operation status.
 
